@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="description" content="Билеты на «Щелкунчика» в Большом театре. Даты продаж, поиск двух мест рядом и порядок оплаты для зрителей.">
+  <meta name="theme-color" content="#381320">
+  <title>Как попасть на «Щелкунчика» · Большой театр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f7f3eb;
+      --ink: #271f22;
+      --muted: #625752;
+      --line: #cec1b2;
+      --accent: #772941;
+      --panel: #eee7dc;
+      --wine: #381320;
+      --cream: #fff3da;
+      --gold: #efcf97;
+      --shell: 1100px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #191318;
+        --ink: #f3e8da;
+        --muted: #c4b5ad;
+        --line: #54454b;
+        --accent: #edacbd;
+        --panel: #251e23;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 Manrope, system-ui, sans-serif; }
+    a { color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    .wrap { width: min(var(--shell), calc(100% - 64px)); margin-inline: auto; }
+    .skip { position: absolute; top: -90px; left: 16px; z-index: 3; background: var(--paper); padding: 8px 18px; }
+    .skip:focus { top: 10px; }
+    .top { background: var(--wine); color: var(--cream); border-bottom: 1px solid #6c4147; }
+    .bar, .nav, .mobile nav { display: flex; align-items: center; gap: 25px; }
+    .bar { min-height: 65px; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: .92rem; font-weight: 700; }
+    .brand::before { content: ''; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+    .bar a, .hero a { color: var(--cream); }
+    .bar a { font-size: .87rem; text-decoration: none; }
+    .bar a:hover { text-decoration: underline; }
+    .mobile { display: none; }
+    .hero {
+      background: radial-gradient(ellipse at 86% 30%, #793247 0, transparent 56%), var(--wine);
+      color: var(--cream);
+    }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(295px, .85fr); gap: clamp(24px, 5vw, 78px); align-items: center; padding-block: clamp(40px, 6vw, 80px); }
+    h1, h2, .month, .poster-date { font-family: "Playfair Display", Georgia, serif; font-weight: 500; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(48px, 6vw, 82px); line-height: 1.1; letter-spacing: -.05em; }
+    h1 em { color: var(--gold); font-weight: 500; }
+    .kicker { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
+    .hero .kicker { color: var(--gold); margin-bottom: 16px; }
+    .lead { max-width: 46ch; font-size: 1.05rem; margin-block: 22px; }
+    .cta { display: inline-flex; gap: 18px; align-items: center; min-height: 45px; padding: 9px 16px; border: 1px solid #d5b888; border-radius: 3px; text-decoration: none; font-weight: 700; font-size: .9rem; }
+    .cta:hover { background: #522537; }
+    .poster { border: 1px solid #d9b786; padding: 7px; color: var(--cream); background: #441c2a; transform: rotate(1.3deg); }
+    .poster-inner { padding: clamp(20px, 3vw, 36px); border: 1px solid #926854; }
+    .poster .kicker { margin-bottom: 10px; }
+    .poster-date { font-size: clamp(31px, 3.2vw, 43px); line-height: 1.12; }
+    .poster p:last-child { border-top: 1px solid #926854; margin-top: 18px; padding-top: 13px; font-size: .9rem; }
+    .content { padding-block: clamp(40px, 6vw, 78px); }
+    #with-help { background: var(--panel); border-block: 1px solid var(--line); }
+    h2 { font-size: clamp(36px, 4.2vw, 56px); letter-spacing: -.045em; line-height: 1.12; }
+    h3 { font-size: 1.12rem; font-weight: 800; line-height: 1.4; }
+    .intro { max-width: 68ch; margin-top: 14px; color: var(--muted); }
+    .source { font-size: .85rem; margin-top: 10px; }
+    .schedule { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 52px); margin-block: 30px 20px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    caption { text-align: left; padding-bottom: 10px; }
+    .month { font-size: 1.75rem; }
+    th, td { padding: 9px 0; border-top: 1px solid var(--line); vertical-align: top; }
+    th { font-size: .78rem; color: var(--muted); }
+    td { font-size: .92rem; }
+    td:first-child { white-space: nowrap; font-weight: 700; }
+    th:first-child, td:first-child { padding-right: 14px; }
+    td span { display: block; }
+    .facts { border-block: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding-block: 20px; margin-top: 26px; }
+    .facts p, .route p, .step p { margin-top: 7px; }
+    .guide { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(240px, .78fr); align-items: start; gap: clamp(25px, 5vw, 70px); margin-top: 30px; }
+    .steps { padding-left: 2.1rem; margin: 0; }
+    .step { padding: 16px 0 16px 6px; border-top: 1px solid var(--line); }
+    .step::marker { color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .message { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 23px; }
+    .message blockquote { margin: 14px 0; white-space: pre-line; font-size: .94rem; }
+    .message button { color: var(--paper); background: var(--ink); border: 0; border-radius: 3px; padding: 10px 15px; font: 700 .88rem/1.5 Manrope, system-ui, sans-serif; cursor: pointer; }
+    .message button:focus-visible { outline-color: var(--ink); }
+    #copy-result { display: block; margin-top: 7px; font-size: .85rem; }
+    #copy-result:empty { display: none; }
+    .bot-note { max-width: 75ch; padding-top: 20px; border-top: 1px solid var(--line); margin-top: 12px; }
+    .routes { margin-top: 28px; }
+    .route { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.3fr); gap: 0 38px; padding: 20px 0; border-top: 1px solid var(--line); }
+    .route h3 { grid-row: span 2; }
+    .route p:first-of-type { margin: 0; }
+    .footer { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding-block: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 36px); }
+      .nav { display: none; }
+      .mobile { display: block; }
+      .mobile summary { cursor: pointer; padding: 10px 2px; }
+      .mobile nav { position: absolute; z-index: 2; background: var(--wine); border-bottom: 1px solid #926854; inset-inline: 0; flex-direction: column; align-items: stretch; gap: 2px; padding: 8px 18px 18px; }
+      .mobile nav a { padding: 10px 0; }
+      .hero-grid, .guide, .schedule, .facts, .route { grid-template-columns: 1fr; }
+      .hero-grid { gap: 26px; }
+      .poster { transform: none; }
+      .poster-inner { padding: 12px 18px; }
+      .poster-date { font-size: 1.9rem; }
+      .poster p:last-child { margin-top: 9px; padding-top: 8px; }
+      .facts { gap: 18px; }
+      .route { gap: 8px; }
+      .route h3 { grid-row: auto; }
+      .schedule { gap: 25px; }
+      .footer { flex-wrap: wrap; }
+    }
+    @media (max-width: 380px) {
+      h1 { font-size: 42px; }
+      .wrap { width: calc(100% - 28px); }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#tickets">К информации о билетах</a>
+  <header class="top">
+    <div class="wrap bar">
+      <span class="brand">Большой театр · Москва</span>
+      <nav class="nav" aria-label="Разделы страницы">
+        <a href="#tickets">Билеты и даты</a>
+        <a href="#with-help">Покупка с моей помощью</a>
+        <a href="#other">Другие способы</a>
+      </nav>
+      <details class="mobile">
+        <summary>Разделы</summary>
+        <nav aria-label="Разделы страницы на телефоне">
+          <a href="#tickets">Билеты и даты</a>
+          <a href="#with-help">Покупка с моей помощью</a>
+          <a href="#other">Другие способы</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="title">
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="kicker">Историческая сцена · сезон 2026/27</p>
+            <h1 id="title">Как попасть на<br><em>«Щелкунчика»</em></h1>
+            <p class="lead">Выберите показ и бюджет. Если вам нужны два места рядом, я помогу их найти. Заказ оформит один из тех, кто пойдёт в театр.</p>
+            <a class="cta" href="#with-help">Что сделать зрителям <span aria-hidden="true">↓</span></a>
+          </div>
+          <aside class="poster" aria-label="Отдельная продажа на декабрь">
+            <div class="poster-inner">
+              <p class="kicker">Ещё одна продажа на декабрь</p>
+              <p class="poster-date">14 декабря<br>в 12:00 МСК</p>
+              <p>На «Афише» откроется продажа на <strong>26 декабря, 12:00</strong>. <a href="#afisha">Как купить</a></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="tickets" class="wrap content">
+        <h2>Билеты и даты</h2>
+        <p class="intro">Продажи открываются отдельными волнами для разных спектаклей. Все даты старта — в декабре 2026 года, время московское. Билеты продают онлайн.</p>
+
+        <div class="schedule">
+          <div>
+            <table>
+              <caption class="month">Декабрь 2026</caption>
+              <thead><tr><th scope="col">Старт продажи</th><th scope="col">Показы в декабре</th></tr></thead>
+              <tbody>
+                <tr><td>9 дек. · 10:00</td><td><span>19 декабря · 12:00</span><span>23 и 24 декабря · 19:00</span></td></tr>
+                <tr><td>9 дек. · 12:00</td><td><span>25 и 27 декабря · 12:00</span><span>29 декабря · 12:00 и 19:00</span></td></tr>
+                <tr><td>9 дек. · 14:00</td><td><span>30 декабря · 12:00 и 19:00</span><span>31 декабря · 12:00 и 18:00</span></td></tr>
+                <tr><td>14 дек. · 12:00</td><td><span>26 декабря · 12:00</span><a href="#afisha">Только на «Афише»</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <table>
+              <caption class="month">Январь 2027</caption>
+              <thead><tr><th scope="col">Старт продажи</th><th scope="col">Показы в январе</th></tr></thead>
+              <tbody>
+                <tr><td>10 дек. · 10:00</td><td><span>4 января · 19:00</span><span>6 января · 12:00 и 19:00</span></td></tr>
+                <tr><td>10 дек. · 12:00</td><td><span>7 января · 12:00 и 19:00</span><span>8 января · 19:00</span></td></tr>
+                <tr><td>10 дек. · 14:00</td><td>9 и 10 января · 12:00 и 19:00</td></tr>
+                <tr><td>11 дек. · 10:00</td><td><span>12 января · 12:00 и 19:00</span><span>13 января · 12:00</span></td></tr>
+                <tr><td>11 дек. · 12:00</td><td><span>13 января · 19:00</span><span>14 января · 12:00 и 19:00</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="source"><a href="https://max.ru/bolshoi/AaJVf8NRJBU">График продаж Большого театра</a></p>
+        <div class="facts">
+          <div>
+            <h3>Чей кабинет и какие документы</h3>
+            <p>Покупатель сам идёт на спектакль и может взять с собой ещё до трёх человек. На один показ у покупателя может быть один заказ. Для каждого билета нужны ФИО и номер документа зрителя. На входе сверят оригинал. Заменить имя после покупки нельзя.</p>
+            <p class="source"><a href="https://bolshoi.ru/media/about/files/Спецпрограмма%20Щелкунчик%20251%20(1).pdf">Правила театра на сезон 2026/27, пункты 3–7 (PDF)</a></p>
+          </div>
+          <div>
+            <h3>На какой бюджет рассчитывать</h3>
+            <p>9 декабря в продаже видели места от 6&nbsp;000 до 60&nbsp;000&nbsp;₽ за билет. Театр меняет цены в зависимости от спроса. Сумму за конкретные места вы увидите на схеме и сможете проверить перед оплатой.</p>
+            <p class="source"><a href="https://www.banki.ru/news/lenta/?id=11029731">Цены на старте продаж</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="with-help" aria-labelledby="help-title">
+      <div class="wrap content">
+        <h2 id="help-title">Два места рядом с моей помощью</h2>
+        <p class="intro">Скрипт я запущу на своём компьютере. Вам ничего устанавливать не нужно. Договоритесь, кто из вас купит оба билета из своего личного кабинета.</p>
+        <div class="guide">
+          <ol class="steps">
+            <li class="step"><h3>Пришлите даты и лимит за одно место</h3><p>Укажите основной показ и запасной в порядке предпочтения. Например, если на двоих готовы потратить до 20&nbsp;000&nbsp;₽, напишите «до 10&nbsp;000&nbsp;₽ за билет». Поиск идёт по одному показу за раз.</p></li>
+            <li class="step"><h3>До старта войдите в свой кабинет</h3><p>Покупатель заранее регистрируется на сайте театра. Если мы в разных местах, заранее проверим на созвоне, что вы можете сами управлять браузером на моём ПК. До начала продажи сами войдите в кабинет в этой вкладке. Приготовьте документы обоих зрителей, карту и телефон с приложением банка.</p></li>
+            <li class="step"><h3>Будьте на связи к началу продажи</h3><p>Я открою схему выбранного показа и запущу поиск. Одна попытка длится до 15 минут. Если подходящая пара появится, я назову ряд, номера мест и сумму. Сразу скажите, берёте ли их. Если пары нет, решим, переходить ли к запасной дате.</p></li>
+            <li class="step"><h3>Проверьте корзину и оплатите заказ</h3><p>В той же вкладке проверьте дату, оба места, итоговую сумму и таймер брони. Сами внесите ФИО и номера документов, откройте платёжную форму и подтвердите покупку в банке. <strong>Присылать мне данные карты, CVC, пароли или коды из СМС не нужно.</strong> Привязывать карту заранее тоже не требуется.</p></li>
+            <li class="step"><h3>Сохраните оба билета</h3><p>Откройте оплаченный заказ в своём кабинете, сверьте имена и сохраните билеты. Затем выйдите из кабинета на моём ПК. В день спектакля каждый берёт свой билет и оригинал документа, указанного в нём.</p></li>
+          </ol>
+          <aside class="message" aria-labelledby="message-title">
+            <h3 id="message-title">Что прислать мне заранее</h3>
+            <blockquote id="message-text">Нас двое.
+Основной показ — [дата и время].
+Запасной — [дата и время].
+До [сумма] ₽ за билет.
+Заказ оформит [имя зрителя].
+К началу продажи буду на связи.</blockquote>
+            <button type="button" id="copy" hidden>Скопировать шаблон</button>
+            <span id="copy-result" role="status"></span>
+          </aside>
+        </div>
+        <div class="bot-note">
+          <h3>Что умеет скрипт</h3>
+          <p>Он ищет на открытой схеме два свободных соседних места по полному тарифу и пытается их забронировать. Из подходящих пар сначала пробует самую дорогую в пределах вашего лимита. Бронь временная, деньги скрипт не списывает. Одиночные места, льготы, торги и показ на «Афише» оформляются отдельно.</p>
+          <p>Если решите запустить скрипт на телефоне сами, Tampermonkey доступен для Firefox на Android и Safari на iPhone. Держите схему на экране. Работа скрипта на мобильной версии сайта не подтверждена.</p>
+          <p class="source"><a href="https://www.tampermonkey.net/faq.php?locale=en&amp;q=Q406">Поддерживаемые браузеры</a> · <a href="https://github.com/perfectinn/nutcracker-ticket-hunter/tree/386a0ff077555b657ab82713e121a3e1fda5d718">Описание скрипта версии 2.3.0</a> · <a href="https://habr.com/ru/articles/1118134/">Статья автора</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="other" class="wrap content" aria-labelledby="other-title">
+      <h2 id="other-title">Другие способы покупки</h2>
+      <div class="routes">
+        <div class="route"><h3>Самостоятельно на сайте</h3><p>Можно с компьютера или телефона. Заранее войдите в личный кабинет. К началу продажи откройте нужный сеанс, выберите места на схеме, заполните данные зрителей и оплатите заказ. Так можно купить и один билет.</p><p class="source"><a href="https://ticket.bolshoi.ru/shows">Открыть билетный сайт</a></p></div>
+        <div class="route"><h3>Возвраты на декабрь</h3><p>Основные декабрьские продажи открылись 9 декабря. В прошлые сезоны театр повторно выставлял сданные билеты и освобождал неоплаченные места. Имеет смысл проверять конкретный сеанс и объявления театра. Дата новой партии и наличие двух мест рядом на декабрь 2026 года не подтверждены.</p><p class="source"><a href="https://max.ru/bolshoi">Объявления театра</a> · <a href="https://t.me/s/bolshoi_theatre/5107">Как театр продавал возвраты в прошлом</a></p></div>
+        <div class="route" id="afisha"><h3>«Афиша» · 26 декабря</h3><p>На специальный показ в Большом театре 26 декабря в 12:00 билеты продаёт только «Афиша». Откройте сервис к <strong>14 декабря, 12:00 МСК</strong>. Перед оплатой сверьте площадку, дату и время. В афише Москвы несколько постановок «Щелкунчика».</p><p class="source"><a href="https://www.afisha.ru/">Открыть «Афишу»</a> · <a href="https://max.ru/bolshoi/AaJVf8NRJBU">Анонс специального показа</a></p></div>
+        <div class="route"><h3>Официальный аукцион</h3><p>Зарегистрируйтесь на «Сбербанк-АСТ», прочитайте условия лота и подайте заявку с 9 декабря, 10:00, до <strong>14 декабря, 09:00 МСК</strong>. Торги на декабрьские показы начинаются 14 декабря в 10:00, на январские — 15 декабря в 10:00. Заранее решите, сколько готовы предложить за весь лот.</p><p class="source"><a href="https://sberbank-ast.ru/BolshoiTheatre.html">Площадка аукциона Большого театра</a></p></div>
+        <div class="route"><h3>Льготные билеты</h3><p>Театр подтвердил участие программ «Молодёжный (14–22)», «60 плюс», «Пушкинская карта» и «Места низкой ценовой категории». Открытие продаж и условия для каждой программы театр объявит отдельно.</p><p class="source"><a href="https://max.ru/bolshoi/AaJZhAUEP98">Анонс специальных программ</a></p></div>
+        <div class="route"><h3>Боты в Telegram</h3><p>Например, Bolshoi Alert предлагает платную подписку на уведомления о появлении билетов. После сигнала вы сами открываете сайт театра, выбираете места и платите театру. Пока вы переходите, место может занять другой зритель. Бот, который просит перевести деньги за сам билет, уже выступает посредником.</p><p class="source"><a href="https://bolshoialert.ru/">Что входит в подписку Bolshoi Alert</a></p></div>
+        <div class="route"><h3>Авито, перекупщики и сторонние сайты</h3><p>9 декабря Авито сообщило о блокировке объявлений со спекулятивной перепродажей билетов на этот балет. В чатах и на сторонних сайтах встречаются и готовые билеты, и предложения «выкупить под заказ». Билет на чужое имя нельзя переоформить по просьбе зрителя. При несовпадении имени с документом театр откажет во входе без возмещения. Заказ от имени человека, который сам не идёт, театр вправе аннулировать. Поэтому не переводите предоплату за чужой билет или обещание его переоформить.</p><p class="source"><a href="https://bolshoi.ru/media/about/files/Спецпрограмма%20Щелкунчик%20251%20(1).pdf">Условия именных билетов</a> · <a href="https://www.kommersant.ru/doc/9167531">Комментарий Авито от 9 декабря</a></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Частная памятка для зрителей · обновлено 10 декабря 2026</span>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+
+  <script>
+    (function () {
+      var menu = document.querySelector('.mobile');
+      var copy = document.getElementById('copy');
+      var result = document.getElementById('copy-result');
+
+      menu.addEventListener('click', function (event) {
+        if (event.target.closest('a')) {
+          menu.open = false;
+        }
+      });
+
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        return;
+      }
+
+      copy.hidden = false;
+      copy.addEventListener('click', function () {
+        var message = document.getElementById('message-text').textContent.trim();
+
+        navigator.clipboard.writeText(message).then(function () {
+          result.textContent = 'Шаблон скопирован.';
+        }, function () {
+          result.textContent = 'Выделите шаблон выше и скопируйте вручную.';
+        });
+      });
+    }());
+  </script>
+</body>
+</html>
