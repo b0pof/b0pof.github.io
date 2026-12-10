@@ -21,7 +21,6 @@
       --panel: #eee7dc;
       --wine: #381320;
       --cream: #fff3da;
-      --gold: #efcf97;
       --shell: 1100px;
     }
     @media (prefers-color-scheme: dark) {
@@ -45,35 +44,15 @@
     .skip:focus { top: 10px; }
     .top { background: var(--wine); color: var(--cream); border-bottom: 1px solid #6c4147; }
     .bar, .nav, .mobile nav { display: flex; align-items: center; gap: 25px; }
-    .bar { min-height: 65px; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 12px; font-size: .92rem; font-weight: 700; }
-    .brand::before { content: ''; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
-    .bar a, .hero a { color: var(--cream); }
-    .bar a { font-size: .87rem; text-decoration: none; }
+    .bar { min-height: 65px; justify-content: flex-end; }
+    .bar a { color: var(--cream); font-size: .87rem; text-decoration: none; }
     .bar a:hover { text-decoration: underline; }
     .mobile { display: none; }
-    .hero {
-      background: radial-gradient(ellipse at 86% 30%, #793247 0, transparent 56%), var(--wine);
-      color: var(--cream);
-    }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(295px, .85fr); gap: clamp(24px, 5vw, 78px); align-items: center; padding-block: clamp(40px, 6vw, 80px); }
-    h1, h2, .month, .poster-date { font-family: "Playfair Display", Georgia, serif; font-weight: 500; }
+    h1, h2, .month { font-family: "Playfair Display", Georgia, serif; font-weight: 500; }
     h1, h2, h3, p { margin: 0; }
-    h1 { font-size: clamp(48px, 6vw, 82px); line-height: 1.1; letter-spacing: -.05em; }
-    h1 em { color: var(--gold); font-weight: 500; }
-    .kicker { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
-    .hero .kicker { color: var(--gold); margin-bottom: 16px; }
-    .lead { max-width: 46ch; font-size: 1.05rem; margin-block: 22px; }
-    .cta { display: inline-flex; gap: 18px; align-items: center; min-height: 45px; padding: 9px 16px; border: 1px solid #d5b888; border-radius: 3px; text-decoration: none; font-weight: 700; font-size: .9rem; }
-    .cta:hover { background: #522537; }
-    .poster { border: 1px solid #d9b786; padding: 7px; color: var(--cream); background: #441c2a; transform: rotate(1.3deg); }
-    .poster-inner { padding: clamp(20px, 3vw, 36px); border: 1px solid #926854; }
-    .poster .kicker { margin-bottom: 10px; }
-    .poster-date { font-size: clamp(31px, 3.2vw, 43px); line-height: 1.12; }
-    .poster p:last-child { border-top: 1px solid #926854; margin-top: 18px; padding-top: 13px; font-size: .9rem; }
     .content { padding-block: clamp(40px, 6vw, 78px); }
     #with-help { background: var(--panel); border-block: 1px solid var(--line); }
-    h2 { font-size: clamp(36px, 4.2vw, 56px); letter-spacing: -.045em; line-height: 1.12; }
+    h1, h2 { font-size: clamp(36px, 4.2vw, 56px); letter-spacing: -.045em; line-height: 1.12; }
     h3 { font-size: 1.12rem; font-weight: 800; line-height: 1.4; }
     .intro { max-width: 68ch; margin-top: 14px; color: var(--muted); }
     .source { font-size: .85rem; margin-top: 10px; }
@@ -113,12 +92,7 @@
       .mobile summary { cursor: pointer; padding: 10px 2px; }
       .mobile nav { position: absolute; z-index: 2; background: var(--wine); border-bottom: 1px solid #926854; inset-inline: 0; flex-direction: column; align-items: stretch; gap: 2px; padding: 8px 18px 18px; }
       .mobile nav a { padding: 10px 0; }
-      .hero-grid, .guide, .schedule, .facts, .route { grid-template-columns: 1fr; }
-      .hero-grid { gap: 26px; }
-      .poster { transform: none; }
-      .poster-inner { padding: 12px 18px; }
-      .poster-date { font-size: 1.9rem; }
-      .poster p:last-child { margin-top: 9px; padding-top: 8px; }
+      .guide, .schedule, .facts, .route { grid-template-columns: 1fr; }
       .facts { gap: 18px; }
       .route { gap: 8px; }
       .route h3 { grid-row: auto; }
@@ -126,7 +100,6 @@
       .footer { flex-wrap: wrap; }
     }
     @media (max-width: 380px) {
-      h1 { font-size: 42px; }
       .wrap { width: calc(100% - 28px); }
     }
   </style>
@@ -135,7 +108,6 @@
   <a class="skip" href="#tickets">К информации о билетах</a>
   <header class="top">
     <div class="wrap bar">
-      <span class="brand">Большой театр · Москва</span>
       <nav class="nav" aria-label="Разделы страницы">
         <a href="#tickets">Билеты и даты</a>
         <a href="#with-help">Покупка с моей помощью</a>
@@ -154,26 +126,8 @@
 
   <main>
     <section aria-labelledby="title">
-      <div class="hero">
-        <div class="wrap hero-grid">
-          <div>
-            <p class="kicker">Историческая сцена · сезон 2026/27</p>
-            <h1 id="title">Как попасть на<br><em>«Щелкунчика»</em></h1>
-            <p class="lead">Выберите показ и бюджет. Если вам нужны два места рядом, я помогу их найти. Заказ оформит один из тех, кто пойдёт в театр.</p>
-            <a class="cta" href="#with-help">Что сделать зрителям <span aria-hidden="true">↓</span></a>
-          </div>
-          <aside class="poster" aria-label="Отдельная продажа на декабрь">
-            <div class="poster-inner">
-              <p class="kicker">Ещё одна продажа на декабрь</p>
-              <p class="poster-date">14 декабря<br>в 12:00 МСК</p>
-              <p>На «Афише» откроется продажа на <strong>26 декабря, 12:00</strong>. <a href="#afisha">Как купить</a></p>
-            </div>
-          </aside>
-        </div>
-      </div>
-
       <div id="tickets" class="wrap content">
-        <h2>Билеты и даты</h2>
+        <h1 id="title">Билеты и даты</h1>
         <p class="intro">Продажи открываются отдельными волнами для разных спектаклей. Все даты старта — в декабре 2026 года, время московское. Билеты продают онлайн.</p>
 
         <div class="schedule">
@@ -246,8 +200,7 @@
         <div class="bot-note">
           <h3>Что умеет скрипт</h3>
           <p>Он ищет на открытой схеме два свободных соседних места по полному тарифу и пытается их забронировать. Из подходящих пар сначала пробует самую дорогую в пределах вашего лимита. Бронь временная, деньги скрипт не списывает. Одиночные места, льготы, торги и показ на «Афише» оформляются отдельно.</p>
-          <p>Если решите запустить скрипт на телефоне сами, Tampermonkey доступен для Firefox на Android и Safari на iPhone. Держите схему на экране. Работа скрипта на мобильной версии сайта не подтверждена.</p>
-          <p class="source"><a href="https://www.tampermonkey.net/faq.php?locale=en&amp;q=Q406">Поддерживаемые браузеры</a> · <a href="https://github.com/perfectinn/nutcracker-ticket-hunter/tree/386a0ff077555b657ab82713e121a3e1fda5d718">Описание скрипта версии 2.3.0</a> · <a href="https://habr.com/ru/articles/1118134/">Статья автора</a></p>
+          <p class="source"><a href="https://github.com/perfectinn/nutcracker-ticket-hunter/tree/386a0ff077555b657ab82713e121a3e1fda5d718">Описание скрипта версии 2.3.0</a> · <a href="https://habr.com/ru/articles/1118134/">Статья автора</a></p>
         </div>
       </div>
     </section>
