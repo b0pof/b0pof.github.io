@@ -67,24 +67,18 @@
     th:first-child, td:first-child { padding-right: 14px; }
     td span { display: block; }
     .facts { border-block: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding-block: 20px; margin-top: 26px; }
-    .facts p, .route p, .step p { margin-top: 7px; }
-    .guide { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(240px, .78fr); align-items: start; gap: clamp(25px, 5vw, 70px); margin-top: 30px; }
-    .steps { padding-left: 2.1rem; margin: 0; }
-    .step { padding: 16px 0 16px 6px; border-top: 1px solid var(--line); }
-    .step::marker { color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums; }
-    .message { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 23px; }
-    .message blockquote { margin: 14px 0; white-space: pre-line; font-size: .94rem; }
-    .message button { color: var(--paper); background: var(--ink); border: 0; border-radius: 3px; padding: 10px 15px; font: 700 .88rem/1.5 Manrope, system-ui, sans-serif; cursor: pointer; }
-    .message button:focus-visible { outline-color: var(--ink); }
-    #copy-result { display: block; margin-top: 7px; font-size: .85rem; }
-    #copy-result:empty { display: none; }
+    .facts p, .route p { margin-top: 7px; }
+    .steps-heading { margin-top: 24px; }
+    .steps { max-width: 75ch; padding-left: 1.6rem; margin-block: 12px 24px; }
+    .steps li { padding-left: .35rem; }
+    .steps li + li { margin-top: 10px; }
+    .steps li::marker { color: var(--accent); font-weight: 800; }
     .bot-note { max-width: 75ch; padding-top: 20px; border-top: 1px solid var(--line); margin-top: 12px; }
     .routes { margin-top: 28px; }
     .route { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.3fr); gap: 0 38px; padding: 20px 0; border-top: 1px solid var(--line); }
     .route h3 { grid-row: span 2; }
     .route p:first-of-type { margin: 0; }
     .footer { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding-block: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
-    [hidden] { display: none !important; }
     @media (max-width: 760px) {
       .wrap { width: calc(100% - 36px); }
       .nav { display: none; }
@@ -92,7 +86,7 @@
       .mobile summary { cursor: pointer; padding: 10px 2px; }
       .mobile nav { position: absolute; z-index: 2; background: var(--wine); border-bottom: 1px solid #926854; inset-inline: 0; flex-direction: column; align-items: stretch; gap: 2px; padding: 8px 18px 18px; }
       .mobile nav a { padding: 10px 0; }
-      .guide, .schedule, .facts, .route { grid-template-columns: 1fr; }
+      .schedule, .facts, .route { grid-template-columns: 1fr; }
       .facts { gap: 18px; }
       .route { gap: 8px; }
       .route h3 { grid-row: auto; }
@@ -110,14 +104,14 @@
     <div class="wrap bar">
       <nav class="nav" aria-label="Разделы страницы">
         <a href="#tickets">Билеты и даты</a>
-        <a href="#with-help">Покупка с моей помощью</a>
+        <a href="#with-help">Скрипт</a>
         <a href="#other">Другие способы</a>
       </nav>
       <details class="mobile">
         <summary>Разделы</summary>
         <nav aria-label="Разделы страницы на телефоне">
           <a href="#tickets">Билеты и даты</a>
-          <a href="#with-help">Покупка с моей помощью</a>
+          <a href="#with-help">Скрипт</a>
           <a href="#other">Другие способы</a>
         </nav>
       </details>
@@ -175,30 +169,17 @@
 
     <section id="with-help" aria-labelledby="help-title">
       <div class="wrap content">
-        <h2 id="help-title">Два места рядом с моей помощью</h2>
-        <p class="intro">Скрипт я запущу на своём компьютере. Вам ничего устанавливать не нужно. Договоритесь, кто из вас купит оба билета из своего личного кабинета.</p>
-        <div class="guide">
-          <ol class="steps">
-            <li class="step"><h3>Пришлите даты и лимит за одно место</h3><p>Укажите основной показ и запасной в порядке предпочтения. Например, если на двоих готовы потратить до 20&nbsp;000&nbsp;₽, напишите «до 10&nbsp;000&nbsp;₽ за билет». Поиск идёт по одному показу за раз.</p></li>
-            <li class="step"><h3>До старта войдите в свой кабинет</h3><p>Покупатель заранее регистрируется на сайте театра. Если мы в разных местах, заранее проверим на созвоне, что вы можете сами управлять браузером на моём ПК. До начала продажи сами войдите в кабинет в этой вкладке. Приготовьте документы обоих зрителей, карту и телефон с приложением банка.</p></li>
-            <li class="step"><h3>Будьте на связи к началу продажи</h3><p>Я открою схему выбранного показа и запущу поиск. Одна попытка длится до 15 минут. Если подходящая пара появится, я назову ряд, номера мест и сумму. Сразу скажите, берёте ли их. Если пары нет, решим, переходить ли к запасной дате.</p></li>
-            <li class="step"><h3>Проверьте корзину и оплатите заказ</h3><p>В той же вкладке проверьте дату, оба места, итоговую сумму и таймер брони. Сами внесите ФИО и номера документов, откройте платёжную форму и подтвердите покупку в банке. <strong>Присылать мне данные карты, CVC, пароли или коды из СМС не нужно.</strong> Привязывать карту заранее тоже не требуется.</p></li>
-            <li class="step"><h3>Сохраните оба билета</h3><p>Откройте оплаченный заказ в своём кабинете, сверьте имена и сохраните билеты. Затем выйдите из кабинета на моём ПК. В день спектакля каждый берёт свой билет и оригинал документа, указанного в нём.</p></li>
-          </ol>
-          <aside class="message" aria-labelledby="message-title">
-            <h3 id="message-title">Что прислать мне заранее</h3>
-            <blockquote id="message-text">Нас двое.
-Основной показ — [дата и время].
-Запасной — [дата и время].
-До [сумма] ₽ за билет.
-Заказ оформит [имя зрителя].
-К началу продажи буду на связи.</blockquote>
-            <button type="button" id="copy" hidden>Скопировать шаблон</button>
-            <span id="copy-result" role="status"></span>
-          </aside>
-        </div>
+        <h2 id="help-title">Скрипт</h2>
+        <h3 class="steps-heading">Что делать</h3>
+        <ol class="steps">
+          <li>Выберите основной и запасной показы. Пришлите мне даты, время и максимальную цену за один билет.</li>
+          <li>Для оформления подготовьте ФИО, серию и номер паспорта каждого зрителя. Для поиска мест входить в личный кабинет не нужно.</li>
+          <li>К началу продажи будьте на связи. Когда оба места окажутся в корзине, я пришлю скриншот.</li>
+          <li>Сверьте на скриншоте дату, время, ряд, номера мест и сумму за оба билета. Пока действует бронь, ответьте «берём» или «пропускаем».</li>
+          <li>После оплаты проверьте имена и сохраните билеты. В театр возьмите оригиналы документов, указанных в билетах.</li>
+        </ol>
         <div class="bot-note">
-          <h3>Что умеет скрипт</h3>
+          <h3>Как работает скрипт</h3>
           <p>Он ищет на открытой схеме два свободных соседних места по полному тарифу и пытается их забронировать. Из подходящих пар сначала пробует самую дорогую в пределах вашего лимита. Бронь временная, деньги скрипт не списывает. Одиночные места, льготы, торги и показ на «Афише» оформляются отдельно.</p>
           <p class="source"><a href="https://github.com/perfectinn/nutcracker-ticket-hunter/tree/386a0ff077555b657ab82713e121a3e1fda5d718">Описание скрипта версии 2.3.0</a> · <a href="https://habr.com/ru/articles/1118134/">Статья автора</a></p>
         </div>
@@ -227,28 +208,11 @@
   <script>
     (function () {
       var menu = document.querySelector('.mobile');
-      var copy = document.getElementById('copy');
-      var result = document.getElementById('copy-result');
 
       menu.addEventListener('click', function (event) {
         if (event.target.closest('a')) {
           menu.open = false;
         }
-      });
-
-      if (!navigator.clipboard || !navigator.clipboard.writeText) {
-        return;
-      }
-
-      copy.hidden = false;
-      copy.addEventListener('click', function () {
-        var message = document.getElementById('message-text').textContent.trim();
-
-        navigator.clipboard.writeText(message).then(function () {
-          result.textContent = 'Шаблон скопирован.';
-        }, function () {
-          result.textContent = 'Выделите шаблон выше и скопируйте вручную.';
-        });
       });
     }());
   </script>
