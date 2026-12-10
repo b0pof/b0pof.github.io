@@ -68,6 +68,9 @@
     td span { display: block; }
     .facts { border-block: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding-block: 20px; margin-top: 26px; }
     .facts p, .route p { margin-top: 7px; }
+    .advance { max-width: 75ch; margin-top: 24px; padding: 18px 22px; background: var(--paper); border: 1px solid var(--line); }
+    .advance ul { margin: 10px 0 0; padding-left: 1.4rem; }
+    .advance li + li { margin-top: 5px; }
     .steps-heading { margin-top: 24px; }
     .steps { max-width: 75ch; padding-left: 1.6rem; margin-block: 12px 24px; }
     .steps li { padding-left: .35rem; }
@@ -170,12 +173,20 @@
     <section id="with-help" aria-labelledby="help-title">
       <div class="wrap content">
         <h2 id="help-title">Скрипт</h2>
+        <aside class="advance" aria-labelledby="advance-title">
+          <h3 id="advance-title">Что присылать мне заранее</h3>
+          <ul>
+            <li>Дату и время основного показа.</li>
+            <li>Запасные даты и время, если подходят другие показы.</li>
+            <li>Максимальную цену за один билет.</li>
+            <li>ФИО, серию и номер паспорта каждого зрителя для оформления билетов.</li>
+          </ul>
+        </aside>
         <h3 class="steps-heading">Что делать</h3>
         <ol class="steps">
-          <li>Выберите основной и запасной показы. Пришлите мне даты, время и максимальную цену за один билет.</li>
-          <li>Для оформления подготовьте ФИО, серию и номер паспорта каждого зрителя. Для поиска мест входить в личный кабинет не нужно.</li>
-          <li>К началу продажи будьте на связи. Когда оба места окажутся в корзине, я пришлю скриншот.</li>
-          <li>Сверьте на скриншоте дату, время, ряд, номера мест и сумму за оба билета. Пока действует бронь, ответьте «берём» или «пропускаем».</li>
+          <li>К началу продажи будьте на связи. Для поиска мест входить в личный кабинет не нужно.</li>
+          <li>Когда оба места окажутся в корзине, я пришлю скриншот. Сверьте дату, время, ряд, номера мест и сумму за оба билета.</li>
+          <li>Пока действует бронь, ответьте «берём» или «пропускаем».</li>
           <li>После оплаты проверьте имена и сохраните билеты. В театр возьмите оригиналы документов, указанных в билетах.</li>
         </ol>
         <div class="bot-note">
@@ -201,7 +212,7 @@
   </main>
 
   <footer class="wrap footer">
-    <span>Частная памятка для зрителей · обновлено 10 декабря 2026</span>
+    <span>Обновлено 10 декабря 2026</span>
     <a href="#top">Наверх ↑</a>
   </footer>
 
